@@ -125,6 +125,9 @@ const v3Server = http.createServer((req, res) => {
       }
       if (req.method === 'DELETE') return json(204);
     }
+    if (p === `/_api/sites/${SITE}/pages/${PAGE}/render`) {
+      return json(202, { ok: true });
+    }
     if (p === `/_api/sites/${SITE}/pages/${PAGE}/path`) {
       movedTo = JSON.parse(body).path;
       return json(200, {
@@ -251,6 +254,7 @@ describe('3.x client', () => {
     expect(seen.map((s) => `${s.method} ${s.url.split('?')[0]}`)).toEqual([
       `PATCH /_api/sites/${SITE}/pages/${PAGE}`,
       `PUT /_api/sites/${SITE}/pages/${PAGE}/path`,
+      `POST /_api/sites/${SITE}/pages/${PAGE}/render`,
     ]);
     expect(JSON.parse(seen[0].body)).not.toHaveProperty('path');
     expect(r.updatedAt).toBe('T4');
@@ -260,7 +264,7 @@ describe('3.x client', () => {
     movedTo = 'x';
     seen = [];
     await updatePage(v3Url, 'tok', PAGE, meta, 'body');
-    expect(seen).toHaveLength(1);
+    expect(seen.map((s) => s.method)).toEqual(['PATCH', 'POST']);
   });
 
   it('stub returns the path without a leading slash; 404 is undefined', async () => {

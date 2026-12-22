@@ -1,5 +1,5 @@
 # Changelog
-
+- 3.0.2 update - fixes rendering refresh bug
 
 - **Wiki.js 3.x support** (dual): the server generation is detected per URL (`/_api/sites/current`) and calls go to GraphQL (2.x) or REST `/_api/sites/{siteId}/...` (3.x). Pages are listed by walking the 3.x tree (its `GET /pages` is unimplemented); assets upload as raw bodies by folder path; a changed path is a separate move call.
 - Page ids may be UUID strings; an id from the other generation is dropped and the page re-matched by path.
@@ -10,6 +10,11 @@
 
 - Upload Folder now asks whether to re-upload all assets or skip unchanged ones (previously always skipped unchanged). Sync Folder is unchanged.
 - Asset folder slugs now keep `+ # ( ) ,` (Wiki.js accepts them), so a folder like `ticketing+forgejo_git` matches its page path and relative asset links resolve. Previously every non `[a-z0-9_-]` char became `-`. Existing flattened asset folders on the server are orphaned on next sync; remove them in Admin > Assets.
+
+## 1.0.2 — 2026-12-23
+
+- CHANGME
+
 
 ## 1.0.1 — 2026-12-23
 

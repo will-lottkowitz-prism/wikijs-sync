@@ -2,7 +2,7 @@
   "name": "wikijs-sync",
   "displayName": "Wiki.js Sync",
   "description": "Download and upload Wiki.js pages as local Markdown files, SFTP-style, with an upload-on-save option.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "xQx",
   "license": "MIT",
   "author": {

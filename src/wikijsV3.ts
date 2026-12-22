@@ -342,6 +342,15 @@ export async function updatePage(
       );
       page = moved.page ?? page;
     }
+    // A content-only PATCH keeps the previous render, so the page would go on
+    // showing the old text. Queue a re-render; best effort, as the server rate
+    // limits it and needs its Puppeteer extension (503 without).
+    await call(
+      url,
+      token,
+      'POST',
+      `/sites/${siteId}/pages/${encodeURIComponent(id)}/render`
+    ).catch(() => undefined);
     return page;
   } catch (err: any) {
     throw new Error(
